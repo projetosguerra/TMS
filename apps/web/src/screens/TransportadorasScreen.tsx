@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { alterarSituacao, atualizarTransportadora, criarTransportadora, listarTransportadoras, type Transportadora, type TransportadoraEntrada } from '../services/api'
-import { Cabecalho, input, label, Mensagem, panel, primary, secondary } from './ui'
+import { Plus, RefreshCw, Truck } from 'lucide-react'
+import { Avatar, Avisos, Badge, Cabecalho, documentoFormatado, input, label, link, panel, primary, secondary, SkeletonLinhas, td, th, Vazio } from './ui'
 
 const vazio: TransportadoraEntrada = { tipo: 'TRANSPORTADORA', nome: '', documento: '', telefone: '', email: '' }
 
@@ -45,8 +46,8 @@ export function TransportadorasScreen({ token, abrirTabelas }: { token: string; 
   }
 
   return <section className="mx-auto max-w-6xl">
-    <Cabecalho titulo="Transportadoras" descricao="Cadastre transportadoras e motoristas autônomos da sua empresa." acao={<button className={primary} onClick={novo}>Cadastrar transportadora</button>} />
-    <Mensagem texto={erro} /><Mensagem texto={sucesso} sucesso />
+    <Cabecalho titulo="Transportadoras" descricao="Cadastre transportadoras e motoristas autônomos da sua empresa." acao={<button className={primary} onClick={novo}><Plus aria-hidden className="h-4 w-4" />Cadastrar transportadora</button>} />
+    <Avisos erro={erro} sucesso={sucesso} />
     {aberto && <form onSubmit={salvar} className={`${panel} mt-6 p-5`}>
       <h2 className="text-lg font-semibold">{idEdicao ? 'Editar cadastro' : 'Novo cadastro'}</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -58,12 +59,18 @@ export function TransportadorasScreen({ token, abrirTabelas }: { token: string; 
       </div>
       <div className="mt-5 flex gap-3"><button className={primary} disabled={salvando}>{salvando ? 'Salvando…' : 'Salvar'}</button><button type="button" className={secondary} onClick={() => setAberto(false)}>Cancelar</button></div>
     </form>}
-    <div className={`${panel} mt-6 overflow-hidden`}>
-      <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4"><h2 className="font-semibold">Cadastros da empresa</h2><button className="text-sm font-medium text-blue-800 underline" disabled={carregando} onClick={() => void carregar()}>{carregando ? 'Atualizando…' : 'Atualizar lista'}</button></div>
-      {carregando && itens.length === 0 ? <p className="px-5 py-8 text-sm text-slate-600">Carregando…</p> : itens.length === 0 ? <p className="px-5 py-8 text-sm text-slate-600">Nenhum cadastro encontrado.</p> : <div className="overflow-x-auto"><table className="min-w-full text-left text-sm"><thead className="bg-slate-50 text-xs uppercase text-slate-600"><tr>{['Nome', 'Tipo', 'Documento', 'Contato', 'Situação', 'Ações'].map(x => <th key={x} className="px-5 py-3">{x}</th>)}</tr></thead><tbody className="divide-y divide-slate-200">{itens.map(item => <tr key={item.id}>
-        <td className="whitespace-nowrap px-5 py-4 font-medium">{item.nome}</td><td className="whitespace-nowrap px-5 py-4">{item.tipo === 'AUTONOMO' ? 'Motorista autônomo' : 'Transportadora'}</td><td className="whitespace-nowrap px-5 py-4">{item.documento}</td><td className="px-5 py-4">{item.telefone || item.email || '—'}{item.telefone && item.email && <div className="text-slate-500">{item.email}</div>}</td><td className="px-5 py-4">{item.ativo ? 'Ativo' : 'Inativo'}</td>
-        <td className="whitespace-nowrap px-5 py-4"><div className="flex gap-3"><button className="text-blue-800 underline" onClick={() => editar(item)}>Editar</button><button className="text-blue-800 underline" onClick={() => abrirTabelas(item.id)}>Tabelas de frete</button>{item.ativo && <button className="text-red-700 underline" onClick={() => void desativar(item)}>Desativar</button>}</div></td>
-      </tr>)}</tbody></table></div>}
+    <div data-etapa="RF02" className={`${panel} mt-6 overflow-hidden`}>
+      <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4"><h2 className="font-semibold">Cadastros da empresa <span className="font-normal text-slate-500">({itens.length})</span></h2><button className={`${link} oculto-apresentacao inline-flex items-center gap-1.5 text-sm`} disabled={carregando} onClick={() => void carregar()}><RefreshCw aria-hidden className={`h-4 w-4 ${carregando ? 'animate-spin' : ''}`} />{carregando ? 'Atualizando…' : 'Atualizar lista'}</button></div>
+      {carregando && itens.length === 0 ? <SkeletonLinhas colunas={5} />
+        : itens.length === 0 ? <Vazio icone={Truck} titulo="Cadastre sua primeira transportadora" texto="Inclua as transportadoras e os motoristas autônomos com quem sua empresa trabalha. Depois, configure as tabelas de frete de cada um." acao={<button className={primary} onClick={novo}><Plus aria-hidden className="h-4 w-4" />Cadastrar transportadora</button>} />
+          : <div className="overflow-x-auto"><table className="min-w-full text-left text-sm"><thead className="bg-slate-50"><tr>{['Nome', 'Tipo', 'Documento', 'Contato', 'Situação', 'Ações'].map(x => <th key={x} className={th}>{x}</th>)}</tr></thead><tbody className="divide-y divide-slate-200">{itens.map(item => <tr key={item.id} className="hover:bg-slate-50">
+            <td className={td}><div className="flex items-center gap-3"><Avatar nome={item.nome} /><span className="font-medium text-slate-900">{item.nome}</span></div></td>
+            <td className={`${td} whitespace-nowrap`}><Badge cor={item.tipo === 'AUTONOMO' ? 'amber' : 'blue'}>{item.tipo === 'AUTONOMO' ? 'Autônomo' : 'Transportadora'}</Badge></td>
+            <td className={`${td} tabular whitespace-nowrap text-slate-700`}>{documentoFormatado(item.documento)}</td>
+            <td className={`${td} text-slate-700`}>{item.telefone || item.email || '—'}{item.telefone && item.email && <div className="text-slate-500">{item.email}</div>}</td>
+            <td className={td}><Badge cor={item.ativo ? 'green' : 'slate'}>{item.ativo ? 'Ativo' : 'Inativo'}</Badge></td>
+            <td className={`${td} whitespace-nowrap`}><div className="flex gap-4"><button className={link} onClick={() => editar(item)}>Editar</button><button className={link} onClick={() => abrirTabelas(item.id)}>Tabelas de frete</button>{item.ativo && <button className="font-medium text-red-700 hover:underline" onClick={() => void desativar(item)}>Desativar</button>}</div></td>
+          </tr>)}</tbody></table></div>}
     </div>
   </section>
 }
