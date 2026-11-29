@@ -3,6 +3,29 @@
 @tailwind utilities;
 
 @layer base {
-  body { margin: 0; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- Modo apresentação ---------- */
+html.modo-apresentacao { font-size: 112%; }
+html.modo-apresentacao .oculto-apresentacao { display: none !important; }
+html.modo-apresentacao main { padding-bottom: 22rem; }
+
+html[data-etapa-ativa='RF01'] [data-etapa~='RF01'],
+html[data-etapa-ativa='RF02'] [data-etapa~='RF02'],
+html[data-etapa-ativa='RF03'] [data-etapa~='RF03'],
+html[data-etapa-ativa='RF04'] [data-etapa~='RF04'],
+html[data-etapa-ativa='RF05'] [data-etapa~='RF05'],
+html[data-etapa-ativa='RF06'] [data-etapa~='RF06'] {
+  outline: 3px solid #93c5fd;
+  outline-offset: 6px;
+  border-radius: 0.5rem;
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
