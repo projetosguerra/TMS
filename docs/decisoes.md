@@ -58,3 +58,11 @@ O risco será reavaliado antes da publicação e sempre que houver correções d
 
 - Em Development, a API permite CORS apenas para `http://localhost:5173`, origem do Vite no fluxo local. Em ambientes diferentes, a origem exata permanece configurada por `Cors__Origin`.
 - Motivo: corrigir o preflight `Authorization` entre frontend e API durante login e manter a lista de origens restrita. `UseCors` permanece antes dos middlewares de autenticação/autorização; validação JWT não é alterada.
+
+## 2026-11-29 — Interface do MVP e modo apresentação (somente apps/web)
+
+- Adicionada a dependência `lucide-react` (0.468.0), apenas para ícones. Gráficos do painel são SVG puro, sem biblioteca.
+- Modo apresentação ativado por botão no cabeçalho, tecla P ou `?apresentacao=1` (`?apresentacao=0` desliga). O estado e a etapa do guia ficam em `localStorage`, sempre dentro de try/catch; o access token continua apenas em memória.
+- O modo apresentação não grava dados: só navega entre telas, aumenta a fonte base para 112%, destaca a área da etapa e consulta `GET /api/health` (a cada 5 s, até 90 s) para mostrar se o servidor do Render já acordou.
+- A economia frente à proposta mais cara é calculada no front apenas como indicador visual a partir das propostas devolvidas pela API. O sinal de atraso continua vindo da API (listagem de fretes); o detalhe reaproveita esse valor.
+- Motivo: preparar a demonstração acadêmica sem alterar API, contratos, banco ou regras de domínio.

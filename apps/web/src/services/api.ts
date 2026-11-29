@@ -122,7 +122,13 @@ async function requisitar<T>(caminho: string, token: string, init: RequestInit =
   return await resposta.json() as T
 }
 
-export const obterUsuario = (token: string) => requisitar<UsuarioDaSessao>('/api/me', token)
+/** Rota pública de saúde da API. Usada só para avisar se o servidor já acordou. */
+export async function verificarSaude(signal?: AbortSignal): Promise<boolean> {
+  const resposta = await fetch(`${urlApi}/api/health`, { signal, cache: 'no-store' })
+  return resposta.ok
+}
+
+export const obterUsuario =(token: string) => requisitar<UsuarioDaSessao>('/api/me', token)
 export const listarTransportadoras = (token: string) => requisitar<Transportadora[]>('/api/transportadoras', token)
 export const criarTransportadora = (token: string, entrada: TransportadoraEntrada) =>
   requisitar<Transportadora>('/api/transportadoras', token, { method: 'POST', body: JSON.stringify(entrada) })
