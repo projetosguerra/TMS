@@ -164,6 +164,8 @@ export function GuiaApresentacao({ logado, irPara }: { logado: boolean; irPara: 
   function irParaTela() {
     if (atual.destino !== 'login') irPara(atual.destino)
     else document.getElementById('email-login')?.focus()
+    // Em telas menores o guia cobriria botões da tela; recolhe para a pílula (reabre com um clique).
+    if (window.innerWidth < 1700) setMinimizado(true)
     window.setTimeout(() => document.querySelector(`[data-etapa~="${atual.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150)
   }
   const bloqueado = atual.destino !== 'login' && !logado
@@ -196,7 +198,7 @@ export function GuiaApresentacao({ logado, irPara }: { logado: boolean; irPara: 
         {!jaLogado && <button type="button" onClick={irParaTela} disabled={bloqueado} className="rounded-md bg-blue-800 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-40">Ir para a tela</button>}
         <button type="button" onClick={() => irParaEtapa(etapa + 1)} disabled={etapa === etapas.length - 1} className="inline-flex items-center gap-1 rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-40">Próxima<ArrowRight aria-hidden className="h-4 w-4" /></button>
       </div>
-      <p className="mt-3 text-center text-xs text-slate-500">Teclas: ← → mudam a etapa · Esc sai · P liga/desliga</p>
+      <p className="mt-3 text-center text-xs text-slate-500">Teclas: ← → mudam a etapa · Esc sai · P liga/desliga · ˅ recolhe o guia</p>
     </div>
   </aside>
 }

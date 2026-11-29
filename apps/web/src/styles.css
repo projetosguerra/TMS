@@ -13,6 +13,10 @@
 html.modo-apresentacao { font-size: 112%; }
 html.modo-apresentacao .oculto-apresentacao { display: none !important; }
 html.modo-apresentacao main { padding-bottom: 22rem; }
+/* Em telas largas (projetor 1080p) reserva a coluna do guia para ele não cobrir o conteúdo. */
+@media (min-width: 1700px) {
+  html.modo-apresentacao main { padding-right: 29rem; padding-bottom: 2rem; }
+}
 
 html[data-etapa-ativa='RF01'] [data-etapa~='RF01'],
 html[data-etapa-ativa='RF02'] [data-etapa~='RF02'],

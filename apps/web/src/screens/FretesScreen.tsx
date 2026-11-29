@@ -258,7 +258,7 @@ function LinhaDoTempo({ detalhe, atrasado }: { detalhe: FreteDetalhe; atrasado: 
           : concluida ? 'border-blue-800 bg-white text-blue-800' : parada ? 'border-red-400 bg-red-50 text-red-700'
             : 'border-slate-300 bg-white text-slate-400'
         return <li key={etapa} className="relative flex min-w-[6.5rem] flex-1 flex-col items-center text-center" aria-current={eAtual ? 'step' : undefined}>
-          {i > 0 && <span aria-hidden className={`absolute right-1/2 top-4 h-0.5 w-full ${i <= atual ? 'bg-blue-800' : 'bg-slate-200'} ${pulada ? 'bg-slate-300' : ''}`} />}
+          {i > 0 && <span aria-hidden className={`absolute right-1/2 top-4 h-0.5 w-full ${i <= atual ? 'bg-blue-800' : 'bg-slate-200'}`} />}
           <span className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-semibold ${circulo} ${pulada ? 'border-dashed' : ''}`}>
             {concluida || finalizado ? <Check aria-hidden className="h-4 w-4" /> : eAtual && atrasado ? <AlertTriangle aria-hidden className="h-4 w-4" /> : i + 1}
           </span>

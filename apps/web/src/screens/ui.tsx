@@ -131,7 +131,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, [fechar])
   return <ToastContexto.Provider value={mostrar}>
     {children}
-    <div aria-live="polite" className="pointer-events-none fixed right-4 top-4 z-[60] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2">
+    <div aria-live="polite" className="pointer-events-none fixed right-4 top-20 z-[60] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2">
       {toasts.map(t => <div key={t.id} role={t.tipo === 'erro' ? 'alert' : 'status'} className={`pointer-events-auto flex items-start gap-3 rounded-md border bg-white px-4 py-3 text-sm shadow-lg ${t.tipo === 'erro' ? 'border-red-300' : 'border-green-300'}`}>
         {t.tipo === 'erro' ? <XCircle aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-red-600" /> : <CheckCircle2 aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />}
         <span className="flex-1 text-slate-800">{t.texto}</span>
